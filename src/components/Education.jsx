@@ -72,12 +72,12 @@ function EducationCard({ e, i }) {
                 <div className="pt-4">
                   {e.activities.map(group => (
                     <div key={group.year || 'all'} className="mt-5 first:mt-0">
-                      {group.year && <p className="mb-1 text-xs font-medium uppercase tracking-[0.14em] text-accent">{group.year}</p>}
-                      <ul className="grid gap-x-10 sm:grid-cols-2">
+                      {group.year && <p className="mb-2 text-xs font-medium uppercase tracking-[0.14em] text-accent">{group.year}</p>}
+                      <ul className="grid gap-x-10 gap-y-1.5 text-sm sm:grid-cols-2">
                         {group.items.map(a => (
-                          <li key={a.org + a.title} className="flex items-baseline justify-between gap-4 border-b border-line py-2.5 text-sm">
+                          <li key={a.org + a.title}>
                             <span className="font-medium">{a.org}</span>
-                            {a.title && <span className="text-right text-muted">{a.title}</span>}
+                            {a.title && <span className="text-muted"> · {a.title}</span>}
                           </li>
                         ))}
                       </ul>

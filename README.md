@@ -28,30 +28,31 @@ The effect itself is in `src/components/GrainSilk/`.
 
 ## Contact form (Cloudflare Turnstile + Resend)
 
-The form posts to `functions/api/contact.js`, a Cloudflare Pages Function. It checks the Turnstile
-token (bot protection), ignores bots that fill a hidden field, and emails the message to you with Resend.
+The form posts to `api/contact.js`, a Vercel Serverless Function. It checks the Turnstile token
+(bot protection), ignores bots that fill a hidden field, and emails the message to you with Resend.
 The visitor's address is set as reply-to, so you can just hit Reply.
 
-It only runs on Cloudflare, so `npm run dev` can't send. To test sending on your computer:
-
-1. Get a Resend API key: sign up at https://resend.com **with aleenacaranguian@gmail.com**, then API Keys → Create.
-2. Copy `.dev.vars.example` to `.dev.vars` and paste your key into `RESEND_API_KEY`.
-   (It already has Cloudflare's Turnstile *test* secret, which always passes.)
-3. Run `npm run cf` and open http://localhost:8788. Send yourself a message.
-
-## Deploy on Cloudflare Pages
+## Deploy on Vercel
 
 1. Push this repo to GitHub.
-2. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick the repo.
-   - Framework preset: Vite (or none) · Build command: `npm run build` · Output directory: `dist`
-3. Turnstile: Cloudflare dashboard → Turnstile → Add widget → add your site's domain
-   (e.g. `your-project.pages.dev`) → mode Managed. Copy the site key and secret key.
-4. Pages project → Settings → Variables and secrets → add (for Production):
+2. vercel.com → Add New → Project → import the repo. Vercel detects Vite automatically
+   (build command `npm run build`, output `dist`). The `api/` folder becomes your serverless functions.
+3. **Resend:** sign up at https://resend.com **with aleenacaranguian@gmail.com**, then API Keys → Create.
+4. **Turnstile:** Cloudflare dashboard → Turnstile → Add widget → add your Vercel domain
+   (e.g. `your-project.vercel.app`, plus `localhost` for testing) → copy the site key and secret key.
+5. Vercel → Project → Settings → Environment Variables, add:
    - `VITE_TURNSTILE_SITE_KEY`: Turnstile site key
-   - `TURNSTILE_SECRET_KEY`: Turnstile secret key (type: Secret)
-   - `RESEND_API_KEY`: Resend API key (type: Secret)
+   - `TURNSTILE_SECRET_KEY`: Turnstile secret key
+   - `RESEND_API_KEY`: Resend API key
    - `CONTACT_FROM` (optional): e.g. `Portfolio <hello@yourdomain.com>`, only after you verify a domain in Resend
-5. Deployments → Retry deployment, so the build picks up the site key.
+6. Deployments → Redeploy, so the build picks up the site key.
 
-Without your own domain, Resend sends from its test address, which can only deliver to the email you
-signed up to Resend with. That's why step 1 uses aleenacaranguian@gmail.com.
+Without your own domain, Resend sends from its test address, which only delivers to the email you
+signed up to Resend with. That's why step 3 uses aleenacaranguian@gmail.com.
+
+### Test sending on your computer
+
+`npm run dev` can't run the `api/` function. To test the real form locally:
+1. `npx vercel login`, then `npx vercel link` (connect this folder to your Vercel project)
+2. `npx vercel env pull .env.local` (downloads your environment variables)
+3. `npx vercel dev`, then open the link it prints

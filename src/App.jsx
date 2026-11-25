@@ -24,6 +24,7 @@ const fromHash = () => {
 export default function App() {
   const [tab, setTab] = useState(fromHash);
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const [scrolled, setScrolled] = useState(false);
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -36,6 +37,8 @@ export default function App() {
     const label = TABS.find(t => t.id === tab).label;
     document.title = tab === 'home' ? 'Aleena Caranguian · Portfolio' : `${label} · Aleena Caranguian`;
   }, [tab]);
+
+  useEffect(() => setScrolled(false), [tab]);
 
   const goTo = useCallback(id => {
     if (id === fromHash()) return;
@@ -58,7 +61,7 @@ export default function App() {
       {/* Background silk */}
       <div
         className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-700"
-        style={{ opacity: tab === 'home' ? 1 : 0.55 }}
+        style={{ opacity: tab === 'home' && !scrolled ? 1 : 0.45 }}
         aria-hidden="true"
       >
         <GrainSilk
@@ -100,6 +103,7 @@ export default function App() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: reduce ? 0 : -10 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            onScroll={e => setScrolled(e.currentTarget.scrollTop > e.currentTarget.clientHeight * 0.35)}
             className="panel-scroll h-full overflow-y-auto outline-none"
           >
             <div className="mx-auto min-h-full w-full max-w-6xl px-5 pb-8 sm:px-8">
@@ -171,8 +175,11 @@ function Nav({ tab, goTo, dark, toggleTheme }) {
   return (
     <header className="relative z-20 shrink-0">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <button onClick={() => goTo('home')} className="font-display text-2xl tracking-tight" aria-label="Aleena Caranguian, go to Home">
-          Aleena<span className="text-gradient">.</span>
+        <button onClick={() => goTo('home')} className="group flex items-center gap-2.5 font-display text-2xl tracking-tight" aria-label="Aleena Caranguian, go to Home">
+          <img src="/logo-mark.png" alt="" className="size-8 transition duration-300 group-hover:-rotate-6 group-hover:scale-105" />
+          <span>
+            Aleena<span className="text-gradient">.</span>
+          </span>
         </button>
 
         <nav aria-label="Sections" className="hidden md:block">

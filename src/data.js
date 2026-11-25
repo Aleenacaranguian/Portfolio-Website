@@ -6,7 +6,8 @@ export const profile = {
   photo: '/aleena.jpg',
   resume: "/Aleena's Resume.pdf", // the PDF in /public
   resumeDownloadName: 'Aleena-Caranguian-Resume.pdf', // the name it saves as
-  roles: ['Business Analyst', 'Product Manager', 'Project Manager'],
+  tagline: 'Business Analytics student exploring', // shown before the typewriter
+  roles: ['Business Analysis', 'Product Management', 'Data Analytics'],
   intro:
     'Year 3 NUS Business Analytics student working where data, technology and business meet. I turn ambiguous problems into clear solutions for technical and non-technical teams.',
   location: 'Based in Singapore 🇸🇬',
@@ -15,6 +16,18 @@ export const profile = {
 };
 
 // Not currently shown on the site (removed from Home on request). Kept here in case you want it back.
+// "About me" section on Home (below the landing screen)
+export const about = {
+  paragraphs: [
+    "Thanks for stopping by my page! I'm Aleena, a penultimate-year Business Analytics student at NUS, specialising in Marketing Analytics.",
+    'I enjoy being the bridge between business and tech: translating messy, ambiguous problems into clear requirements, data and solutions that both technical and non-technical teams can get behind.',
+    "In my free time, you'll probably find me watching crime documentaries or out on a hike, even if it's just around my estate.",
+    "I'm always open to new opportunities, or just a chat. Let's connect!"
+  ],
+  location: 'Singapore',
+  languages: 'English, French, Tagalog'
+};
+
 export const skills = [
   { group: 'Data & Analytics', items: ['SQL', 'Python', 'R', 'Excel', 'Tableau', 'Power BI', 'Google Analytics'] },
   {
@@ -64,147 +77,122 @@ export const experience = [
 
 export const projectFilters = ['All', 'Product/Dev', 'Data Analytics', 'Marketing'];
 
-// link.type: 'repo' | 'presentation' | 'report' | 'video'
+// Each project: name, links, what I did (with key highlights), and stack.
+// links[].type: 'repo' | 'presentation' | 'report' | 'video' (leave links empty to show none)
 export const projects = [
   {
     id: 'little-forest',
-    title: 'Digital Marketing Campaign',
-    subtitle: 'Little Forest Flowers',
-    date: 'Jan 2026 – Jun 2026',
+    title: 'Digital Marketing Campaign: Little Forest Flowers',
+    context: 'NUS IS3150 · Team of 4',
+    date: 'Jan 2026 – Apr 2026',
     category: 'Marketing',
-    overview: "Diagnosed and fixed underperformance across a florist's digital funnel.",
-    problem: "The client's digital funnel was underperforming across its site, content and paid media.",
-    solution:
-      'Ran a technical SEO audit and campaign data analysis, then designed a prioritised improvement roadmap. Ran a month-long content campaign from an editorial calendar, adjusting format and cadence based on engagement data. Managed Meta and Google Ads with A/B tests and refined targeting.',
-    stats: [
-      { value: '34.5%', label: 'lower cost per click, at best' },
-      { value: '~2×', label: 'click-through rate (~100% lift)' }
-    ],
-    outcome: '',
+    links: [{ type: 'presentation', url: 'https://drive.google.com/file/d/1DU6GS1SbzIPTNOftzFYBG2muq8lEjfIR/view?usp=sharing' }],
+    description:
+      'Ran a full-funnel digital marketing campaign for Little Forest Flowers, a Singapore florist, across SEO, social content, Google Search and Display ads, and Meta ads.',
     highlights: [
-      'Technical SEO audit with a prioritised improvement roadmap',
-      'Month-long content campaign run from an editorial calendar',
-      'A/B-tested Meta and Google Ads with refined targeting'
+      'Lifted Google Search ad CTR by 30% (1.31% → 1.70%) by adding negative keywords and rewriting ad copy to mirror high-intent searches',
+      'Lifted Display ad CTR by 85.9% (1.28% → 2.38%) and doubled engagement time by moving from broad reach to targeted audience segments',
+      'Audited the website’s SEO, then fixed the mobile site, page linking and categorisation, and flagged 1,200+ unindexed pages wasting crawl budget',
+      'Planned and ran a month-long Instagram and Facebook content calendar with seasonal themes and storytelling reels, growing followers by 8.44%',
+      'A/B tested Meta ads and shifted budget to the stronger ad set; found and resolved a GA4 tracking bug that was inflating lead counts'
     ],
-    stack: ['Meta Ads', 'Google Ads', 'Google Analytics', 'WordPress', 'SEO'],
-    link: { type: 'presentation', url: 'https://drive.google.com/file/d/1DU6GS1SbzIPTNOftzFYBG2muq8lEjfIR/view?usp=sharing' }
+    stack: ['Google Ads', 'Google Analytics 4', 'Search Console', 'Meta Ads', 'WordPress', 'SEO']
   },
   {
     id: 'homeroots',
-    title: 'Homeroots',
-    subtitle: 'Home-Based Business Marketplace',
+    title: 'Homeroots: Home-Based Business Marketplace',
+    context: 'NUS BT3103 · Team of 4',
     date: 'Jan 2026 – Jun 2026',
     category: 'Product/Dev',
-    overview: 'A full-stack marketplace that helps people discover home-based businesses.',
-    problem: 'Home-based businesses are hard to find, with discovery spread across many channels.',
-    solution:
-      'Led product design and development end to end in Vue.js 3 and Firebase. Built a 6-collection Firestore schema, a multi-criteria search/filter engine, real-time messaging, and an analytics dashboard for business owners (toggleable line and bar charts of enquiry trends and top listings).',
-    stats: [
-      { value: '6', label: 'Firestore collections' },
-      { value: 'Real-time', label: 'buyer–seller messaging' }
+    links: [
+      { type: 'repo', url: 'https://github.com/BT3103AppDev1/L1_Group_9' },
+      { type: 'report', url: 'https://docs.google.com/document/d/1hYFKHTnSnGnM9m940jc6CFsWI-kavpRlD4kY37DKVc4/edit?usp=sharing' }
     ],
-    outcome:
-      'A working platform with fast discovery, low-friction enquiries, and a data feedback loop that sellers can use to optimise their listings.',
+    description:
+      'Led product design and development of a two-sided marketplace where customers discover home-based businesses, and businesses manage their listings, enquiries and orders in one place.',
     highlights: [
-      'Led product design and development end to end',
-      'Multi-criteria search and filter engine',
-      'Seller analytics dashboard with enquiry trends and top listings'
+      'Separate customer and business journeys, with sign-up, email verification, password reset and profile setup for each role',
+      'Explore page with search suggestions, category tabs and filters for location, delivery or self-pickup, and minimum rating',
+      'Real-time chat between customers and businesses, with image messages and unread badges',
+      'Enquiry pipeline that lets businesses move each conversation from enquiry to pending to completed',
+      'Business dashboard with key stats (listings, new enquiries, monthly orders, average rating) and charts of enquiry trends and top listings',
+      'Listings with live availability status, and customer reviews with ratings and photos',
+      'Firestore data model across 6 collections (users, businesses, listings, reviews, conversations and messages), with Firebase Storage for images'
     ],
-    stack: ['Vue.js 3', 'Firebase', 'Firestore', 'Chart.js'],
-    link: { type: 'report', url: 'https://docs.google.com/document/d/1hYFKHTnSnGnM9m940jc6CFsWI-kavpRlD4kY37DKVc4/edit?usp=sharing' }
+    stack: ['Vue.js 3', 'Vue Router', 'Firebase Auth', 'Firestore', 'Firebase Storage', 'Chart.js']
   },
   {
     id: 'align',
-    title: 'Align',
-    subtitle: 'Elderly Care Coordination App · Hack4Good 2026',
+    title: 'Align: Elderly Care Coordination App',
+    context: 'Hack4Good 2026 hackathon',
     date: 'Jan 2026',
     category: 'Product/Dev',
-    overview: 'A caregiver coordination app built at a hackathon.',
-    problem: 'Care teams working different shifts lose context at handoffs, and care recipients have little control over who hears what.',
-    solution:
-      'Voice-recorded care notes with selective sharing and role-based access, real-time group chat (Supabase WebSocket broadcasting with a polling fallback), and Gemini 2.5 Flash analysing shift notes against 30+ field care profiles to produce priority-ranked recommendations.',
-    stats: [
-      { value: '40+', label: 'API methods' },
-      { value: '30+', label: 'care profile fields analysed' }
-    ],
-    outcome: 'A production-ready full-stack system, deployed on Railway with Gunicorn and health monitoring.',
+    links: [{ type: 'repo', url: 'https://github.com/Aleenacaranguian/Hack4Good' }],
+    description:
+      'Built a mobile app for elderly-care NPOs that keeps care recipients’ voices and needs connected across caregiver shifts, so they get the care they actually want.',
     highlights: [
-      'Voice-recorded care notes with role-based, selective sharing',
-      'Real-time group chat with a polling fallback',
-      'AI-generated, priority-ranked care recommendations'
+      'One-button voice recording for care recipients, who choose exactly which caregivers can hear each recording',
+      'Caregivers see their assigned care recipients, shifts by day, and recordings, and write shared notes they can collaborate on',
+      'Real-time caregiver group chat over Supabase Broadcast, with a 5-second polling fallback if the live connection drops',
+      'Flask API that uses Gemini 2.5 Flash to analyse shift notes against each recipient’s ~30-field care profile (routines, medical needs, communication preferences, sensitive topics) and flag the top priorities for the next shift',
+      'Deployed the backend on Railway with Gunicorn and a health-check endpoint'
     ],
-    stack: ['React Native', 'Flask', 'Supabase', 'Gemini AI', 'Railway'],
-    link: { type: 'repo', url: 'https://github.com/Aleenacaranguian/Hack4Good' }
+    stack: ['React Native', 'Expo', 'Supabase', 'Flask', 'Gemini 2.5 Flash', 'Railway']
   },
   {
     id: 'pawpals',
-    title: 'PawPals',
-    subtitle: 'Pet-Sitting Marketplace App',
+    title: 'PawPals: Pet-Sitting Marketplace App',
+    context: 'NUS Orbital · Project Gemini',
     date: 'May 2025 – Aug 2025',
     category: 'Product/Dev',
-    overview: 'A cross-platform app that connects pet owners with trusted sitters.',
-    problem: 'Pet owners rely on informal networks to find sitters, with no reliable way to check fit or trust.',
-    solution:
-      'Multi-criteria search (date range, price, service type, rating) across 8 service types, real-time owner–sitter messaging, matching based on pet health and behaviour attributes across 6 pet types, and a real-time community forum.',
-    stats: [
-      { value: '8', label: 'service types' },
-      { value: '6', label: 'pet types matched' }
+    links: [
+      { type: 'repo', url: 'https://github.com/Aleenacaranguian/Orbital' },
+      { type: 'video', url: 'https://drive.google.com/file/d/1ebTnautEojH5bjzh5op4XzITBwUJqj7w/view' }
     ],
-    outcome: 'Safer, more compatible placements, and engagement beyond one-off bookings.',
+    description:
+      'Built a cross-platform app that connects pet owners with trusted sitters within their budget, plus a community where owners share advice.',
     highlights: [
-      'Search by date range, price, service type and rating',
-      'Matching on pet health and behaviour',
-      'Real-time messaging and community forum'
+      'Search for sitters by pet type, service type and dates, then filter by price cap and minimum star rating',
+      'Supports 6 pet types (dogs, cats, rabbits, birds, reptiles and fish) and 8 services, from dog walking and grooming to boarding and pet transport',
+      'Pet profiles capture health and behaviour (sterilisation, transmissible health issues, friendliness with dogs, cats and children), and sitters set which pets they accept',
+      'Real-time owner–sitter messaging, and 5-star reviews shown on sitter profiles',
+      'Community forum with posts, photos, comments, likes and keyword search, updating live',
+      'Supabase backend with auth, Postgres tables for profiles, pets, services, reviews, posts, comments, likes and messages, and photo storage'
     ],
-    stack: ['React Native', 'Expo', 'Supabase'],
-    link: { type: 'video', url: 'https://drive.google.com/file/d/1ebTnautEojH5bjzh5op4XzITBwUJqj7w/view' }
+    stack: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'PostgreSQL']
   },
   {
     id: 'olist',
-    title: 'Olist E-Commerce Analytics',
-    subtitle: 'Data Analytics · Team of 6',
+    title: 'Olist E-Commerce Data Analytics',
+    context: 'Team of 6',
     date: 'Feb 2025 – May 2025',
     category: 'Data Analytics',
-    overview: 'Team of 6 analysing 100K+ Brazilian e-commerce orders across 9 tables.',
-    problem: 'Low customer satisfaction and churn, with unclear root causes.',
-    solution:
-      'SQL, data cleaning, geospatial analysis, regression, and K-means clustering to segment customers and find optimal seller locations near demand hubs.',
-    stats: [
-      { value: '100K+', label: 'orders analysed' },
-      { value: '9', label: 'tables joined' }
-    ],
-    outcome:
-      'Traced low satisfaction to long delivery distances, slow deliveries and seller shortages, then recommended seller incentives, stricter vetting and transparent delivery metrics.',
+    links: [{ type: 'presentation', url: 'https://canva.link/s0cvrfqplpj693a' }],
+    description:
+      'Analysed 100K+ orders from Olist, a Brazilian e-commerce marketplace, to find what drives sales and customer satisfaction, and how the business could do better.',
     highlights: [
-      'Customer segmentation with K-means clustering',
-      'Geospatial analysis of sellers versus demand hubs',
-      'Regression on the drivers of satisfaction'
+      'Cleaned and joined 9 datasets covering orders, products, sellers, customers, payments, reviews and geolocation',
+      'Pareto analysis showed that 23% of product categories drive 81% of revenue',
+      'Found that product descriptions of about 200–600 characters sell best, and that sales drop sharply once sellers are more than ~500 km from customers',
+      'Used geospatial analysis and K-means clustering to pinpoint optimal seller locations near demand hubs in São Paulo and Rio de Janeiro',
+      'Showed vouchers drive the highest repeat purchase rate, and recommended a voucher loyalty programme, stricter seller vetting, transparent delivery metrics and campaigns around peaks like Black Friday'
     ],
-    stack: ['SQL', 'Python', 'Tableau', 'K-means', 'Regression'],
-    link: { type: 'presentation', url: 'https://canva.link/s0cvrfqplpj693a' }
+    stack: ['SQL', 'Python', 'Tableau', 'K-means clustering', 'Pareto analysis', 'Geospatial analysis']
   },
   {
     id: 'portfolio',
     title: 'Personal Portfolio Website',
-    subtitle: 'Design and front-end build',
+    context: 'Design and front-end build',
     date: 'Nov 2026',
     category: 'Product/Dev',
-    overview: 'This site: a fast, animated portfolio that brings my experience, projects and contact details into one place.',
-    problem: 'A resume PDF shows what I did, but not how I think or build. I wanted one link that recruiters can explore in a minute.',
-    solution:
-      'Designed and built a tabbed single-page site in React, Vite, Tailwind CSS and Framer Motion, with a custom WebGL particle background, light and dark modes, keyboard-accessible tabs and linkable URLs. The contact form runs on a Cloudflare Pages Function, protected by Cloudflare Turnstile, and emails messages through Resend.',
-    stats: [
-      { value: '5', label: 'linkable tabs, with Back button support' },
-      { value: '1', label: 'data file to update all content' }
-    ],
-    outcome: 'A responsive, accessible portfolio that is easy to keep up to date as I add new work.',
+    links: [{ type: 'repo', url: 'https://github.com/Aleenacaranguian/Portfolio-Website' }],
+    description: 'Designed and built this site: a fast, animated portfolio that brings my experience, projects and contact details into one place.',
     highlights: [
-      'Custom WebGL particle background that reacts to the cursor',
-      'Light and dark modes, plus reduced-motion support',
-      'Bot-protected contact form on Cloudflare'
+      'Custom WebGL particle background that reacts to the cursor, with light and dark modes',
+      'Tabbed layout with linkable URLs, keyboard navigation and reduced-motion support',
+      'Contact form on a Vercel serverless function, protected by Cloudflare Turnstile and sent through Resend'
     ],
-    stack: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'WebGL', 'Cloudflare'],
-    link: null // add { type: 'repo', url: 'https://github.com/…' } once it's on GitHub
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'WebGL', 'Vercel']
   }
 ];
 

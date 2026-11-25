@@ -1,8 +1,9 @@
 import { useRef } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Briefcase, ChevronDown, Download, FolderKanban, MapPin, MessageCircle } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Briefcase, ChevronDown, Download, FolderKanban, GraduationCap, Languages, MapPin, MessageCircle } from 'lucide-react';
 import Typewriter from './Typewriter';
-import { profile } from '../data';
+import Avatar from './Avatar';
+import { about, profile } from '../data';
 
 const rise = i => ({
   initial: { opacity: 0, y: 16 },
@@ -14,11 +15,13 @@ export default function Home({ goTo }) {
   const exploreRef = useRef(null);
 
   const explore = [
-    { title: 'View Projects', text: 'Product builds, analytics and marketing work, with the problem, solution and outcomes.', Icon: FolderKanban, onClick: () => goTo('projects') },
-    { title: 'Experience', text: 'What I shipped as a Product Innovation Intern at CPF’s AI Enablement Office.', Icon: Briefcase, onClick: () => goTo('experience') },
-    { title: 'Contact Me', text: 'Email, WhatsApp, LinkedIn, or send a message straight from the site.', Icon: MessageCircle, onClick: () => goTo('contact') },
-    { title: 'Download Resume', text: 'My resume as a PDF, with experience, projects and skills.', Icon: Download, href: profile.resume }
+    { title: 'Experience', text: 'Product, AI and automation work at CPF, and my incoming role at Shopee.', Icon: Briefcase, onClick: () => goTo('experience') },
+    { title: 'Projects', text: 'Product builds, analytics and marketing work, with the problem, solution and outcome.', Icon: FolderKanban, onClick: () => goTo('projects') },
+    { title: 'Education', text: 'Business Analytics at NUS, Temasek Junior College, and my co-curriculars.', Icon: GraduationCap, onClick: () => goTo('education') },
+    { title: 'Contact', text: 'Email, WhatsApp, LinkedIn, or drop me a note from the site.', Icon: MessageCircle, onClick: () => goTo('contact') },
+    { title: 'Download Resume', text: 'Everything in one page, as a PDF.', Icon: Download, href: profile.resume }
   ];
+
 
   return (
     <>
@@ -31,22 +34,16 @@ export default function Home({ goTo }) {
               Hi, I'm <span className="text-gradient">{profile.name}</span>
             </motion.h1>
 
-            <motion.p {...rise(2)} className="mt-4 max-w-xl text-lg leading-snug sm:text-xl">
-              {profile.availability}
+            <motion.p {...rise(2)} className="mt-5 whitespace-nowrap text-xl leading-snug sm:text-2xl">
+              {/* Full tagline on wide screens; just "Exploring" on smaller ones so it stays on one line */}
+              <span className="hidden text-muted lg:inline">{profile.tagline} </span>
+              <span className="text-muted lg:hidden">Exploring </span>
+              <span className="font-medium text-accent">
+                <Typewriter words={profile.roles} />
+              </span>
             </motion.p>
 
-            <motion.p {...rise(2)} className="mt-5 text-xl font-medium text-accent sm:text-2xl">
-              <Typewriter words={profile.roles} />
-            </motion.p>
-
-            <motion.p {...rise(3)} className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              {profile.intro}
-            </motion.p>
-            <motion.p {...rise(3)} className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted">
-              <MapPin size={14} aria-hidden="true" /> {profile.location}
-            </motion.p>
-
-            <motion.div {...rise(4)} className="mt-7 flex flex-wrap gap-3">
+            <motion.div {...rise(4)} className="mt-8 flex flex-wrap gap-3">
               <a
                 href={profile.resume}
                 download={profile.resumeDownloadName}
@@ -55,10 +52,10 @@ export default function Home({ goTo }) {
                 <Download size={16} aria-hidden="true" /> Download Resume
               </a>
               <button
-                onClick={() => goTo('projects')}
+                onClick={() => goTo('experience')}
                 className="glass group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition hover:-translate-y-0.5"
               >
-                View Projects
+                View Experience
                 <ArrowRight size={16} className="transition group-hover:translate-x-0.5" aria-hidden="true" />
               </button>
             </motion.div>
@@ -105,44 +102,95 @@ export default function Home({ goTo }) {
         <motion.button
           {...rise(6)}
           onClick={() => exploreRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-          className="mx-auto mt-10 flex flex-col items-center lg:absolute lg:bottom-1 lg:left-1/2 lg:mt-0 lg:-translate-x-1/2 gap-1 text-[11px] uppercase tracking-[0.2em] text-muted transition hover:text-fg"
+          className="mt-12 inline-flex items-center gap-2 self-start text-[11px] uppercase tracking-[0.2em] text-muted transition hover:text-fg lg:absolute lg:bottom-3 lg:left-0 lg:mt-0"
         >
-          Scroll to explore
-          <motion.span animate={{ y: [0, 5, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}>
-            <ChevronDown size={18} aria-hidden="true" />
+          <motion.span animate={{ y: [0, 4, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }} className="inline-flex">
+            <ChevronDown size={16} aria-hidden="true" />
           </motion.span>
+          More about me
         </motion.button>
       </section>
 
+      {/* About me */}
+      <section ref={exploreRef} aria-labelledby="about-title" className="scroll-mt-4 pb-12 pt-14">
+        <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">Nice to meet you</p>
+            <h2 id="about-title" className="mt-2 font-display text-4xl sm:text-5xl">
+              About me
+            </h2>
+            <div className="mt-6 space-y-4 text-base leading-relaxed text-muted sm:text-lg">
+              {about.paragraphs.map((para, i) => (
+                <p key={i} className={i === 0 ? 'text-fg' : undefined}>
+                  {para}
+                </p>
+              ))}
+            </div>
+            <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin size={15} aria-hidden="true" /> {about.location}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Languages size={15} aria-hidden="true" /> {about.languages}
+              </span>
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <button
+                onClick={() => goTo('contact')}
+                className="group inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition hover:-translate-y-0.5 hover:shadow-lg"
+              >
+                Let's connect
+                <ArrowRight size={16} className="transition group-hover:translate-x-0.5" aria-hidden="true" />
+              </button>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ delay: 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto w-full max-w-[9rem] self-center sm:max-w-[10.5rem] lg:max-w-[12rem]"
+          >
+            <Avatar />
+          </motion.div>
+        </div>
+      </section>
+
       {/* Explore */}
-      <section ref={exploreRef} aria-labelledby="explore-title" className="scroll-mt-4 pb-10 pt-12">
+      <section aria-labelledby="explore-title" className="pb-12 pt-6">
         <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">Where to next</p>
-        <h2 id="explore-title" className="mt-2 font-display text-4xl tracking-tight sm:text-5xl">
+        <h2 id="explore-title" className="mt-2 font-display text-4xl sm:text-5xl">
           Explore
         </h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {explore.map(({ title, text, Icon, onClick, href }, i) => {
             const inner = (
               <>
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent transition group-hover:scale-105">
-                  <Icon size={22} aria-hidden="true" />
+                <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent transition group-hover:bg-accent group-hover:text-white">
+                  <Icon size={20} aria-hidden="true" />
                 </span>
                 <span className="flex-1">
-                  <span className="block font-display text-2xl leading-tight sm:text-[1.7rem]">{title}</span>
-                  <span className="mt-1.5 block text-[15px] leading-relaxed text-muted">{text}</span>
+                  <span className="block font-display text-2xl leading-tight">{title}</span>
+                  <span className="mt-1.5 block text-sm leading-relaxed text-muted">{text}</span>
                 </span>
                 <ArrowUpRight size={20} className="shrink-0 text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden="true" />
               </>
             );
             const cls =
-              'glass group flex h-full w-full items-start gap-5 rounded-3xl p-6 text-left transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_18px_50px_-20px_var(--accent)] sm:p-7';
+              'glass group flex h-full w-full items-start gap-4 rounded-3xl p-6 text-left transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_18px_50px_-20px_var(--accent)]';
             return (
               <motion.li
                 key={title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
-                transition={{ delay: i * 0.08, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ delay: i * 0.06, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               >
                 {href ? (
                   <a href={href} download={profile.resumeDownloadName} className={cls}>

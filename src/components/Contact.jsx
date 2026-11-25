@@ -5,8 +5,8 @@ import { Heading } from './Experience';
 import { GithubIcon, LinkedinIcon, TelegramIcon, WhatsappIcon } from './Icons';
 import { contact } from '../data';
 
-// Real key: set VITE_TURNSTILE_SITE_KEY in Cloudflare Pages. Locally, Cloudflare's public
-// test key (always passes) is used so you can try the form with `npm run cf`.
+// Real key: set VITE_TURNSTILE_SITE_KEY in Vercel's environment variables. Locally, Cloudflare's public
+// test key (always passes) is used so you can try the form with `npx vercel dev`.
 const SITE_KEY =
   import.meta.env.VITE_TURNSTILE_SITE_KEY || (import.meta.env.MODE === 'development' ? '1x00000000000000000000AA' : '');
 
@@ -123,7 +123,7 @@ function ContactForm() {
         body: JSON.stringify({ ...values, token })
       });
       if (res.status === 404 && import.meta.env.MODE === 'development') {
-        throw new Error('The form sends through Cloudflare. To test it on your computer, run "npm run cf" instead of "npm run dev".');
+        throw new Error('The form only sends once the site is on Vercel. To test it on your computer, run "npx vercel dev" instead of "npm run dev".');
       }
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Your message couldn't be sent. Try again, or email me directly.");
