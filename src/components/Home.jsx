@@ -113,7 +113,7 @@ export default function Home({ goTo }) {
 
       {/* About me */}
       <section ref={exploreRef} aria-labelledby="about-title" className="scroll-mt-4 pb-12 pt-14">
-        <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
+        <div className="glass grid gap-10 rounded-3xl p-6 sm:p-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

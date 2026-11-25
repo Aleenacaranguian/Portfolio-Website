@@ -21,24 +21,24 @@ export default function Experience() {
             </time>
             <article className="glass rounded-3xl p-6 transition hover:-translate-y-0.5 sm:p-7">
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex items-start gap-4">
+                <div className="grid grid-cols-[auto_1fr] items-center gap-x-4">
+                  {job.status && (
+                    <span
+                      className={`col-start-2 mb-1.5 inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                        job.status === 'Current' ? 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400' : 'bg-accent-soft text-accent'
+                      }`}
+                    >
+                      <span className={`size-1.5 rounded-full bg-current ${job.status === 'Current' ? 'animate-pulse' : ''}`} aria-hidden="true" /> {job.status}
+                    </span>
+                  )}
                   {job.logo ? (
-                    <img src={job.logo} alt={`${job.org} logo`} className="size-14 shrink-0 rounded-2xl border border-line bg-white object-contain p-1.5" />
+                    <img src={job.logo} alt={`${job.org} logo`} className="col-start-1 size-14 shrink-0 rounded-2xl border border-line bg-white object-contain p-1.5" />
                   ) : (
-                    <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
+                    <span className="col-start-1 grid size-14 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
                       <Briefcase size={22} aria-hidden="true" />
                     </span>
                   )}
-                  <div>
-                    {job.status && (
-                      <span
-                        className={`mb-1.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
-                          job.status === 'Current' ? 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400' : 'bg-accent-soft text-accent'
-                        }`}
-                      >
-                        <span className={`size-1.5 rounded-full bg-current ${job.status === 'Current' ? 'animate-pulse' : ''}`} aria-hidden="true" /> {job.status}
-                      </span>
-                    )}
+                  <div className="col-start-2">
                     <h3 className="font-display text-2xl leading-tight sm:text-3xl">{job.role}</h3>
                     <p className="mt-1 text-sm text-muted">
                       {job.org} · {job.team}
