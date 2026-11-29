@@ -49,10 +49,7 @@ function EducationCard({ e, i }) {
             aria-controls={panelId}
             className="mt-5 flex w-full items-center justify-between gap-3 rounded-2xl border border-line px-4 py-3 text-left text-sm transition hover:border-accent/40 hover:bg-accent-soft focus-visible:border-accent focus-visible:outline-none"
           >
-            <span>
-              <span className="font-medium">Activities and co-curriculars</span>
-              <span className="ml-2 text-muted">{count}</span>
-            </span>
+            <span className="font-medium">Activities and co-curriculars</span>
             <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.25 }} className="text-muted">
               <ChevronDown size={18} aria-hidden="true" />
             </motion.span>
