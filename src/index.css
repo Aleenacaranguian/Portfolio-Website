@@ -135,23 +135,6 @@ body {
   }
 }
 
-/* ---------- Logo marquee ---------- */
-.marquee {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-.marquee-track {
-  animation: marquee 45s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* ---------- Circular theme switch (View Transitions) ---------- */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -161,9 +144,6 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .name-shimmer {
-    animation: none;
-  }
-  .marquee-track {
     animation: none;
   }
 }

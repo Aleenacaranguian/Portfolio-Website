@@ -3,7 +3,6 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Briefcase, ChevronDown, Download, FolderKanban, GraduationCap, Languages, MapPin, MessageCircle } from 'lucide-react';
 import Typewriter from './Typewriter';
 import Avatar from './Avatar';
-import ToolMarquee from './ToolMarquee';
 import { about, profile } from '../data';
 
 const rise = i => ({
@@ -172,15 +171,6 @@ export default function Home({ goTo }) {
             <Avatar />
           </motion.div>
         </div>
-      </section>
-
-      {/* Tools */}
-      <section aria-labelledby="tools-title" className="pb-12 pt-2">
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">What I work with</p>
-        <h2 id="tools-title" className="mb-6 mt-2 font-display text-4xl sm:text-5xl">
-          Tools
-        </h2>
-        <ToolMarquee />
       </section>
 
       {/* Explore */}
