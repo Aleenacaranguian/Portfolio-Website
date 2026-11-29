@@ -1,8 +1,9 @@
 import { useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Briefcase, ChevronDown, Download, FolderKanban, GraduationCap, Languages, MapPin, MessageCircle } from 'lucide-react';
 import Typewriter from './Typewriter';
 import Avatar from './Avatar';
+import ToolMarquee from './ToolMarquee';
 import { about, profile } from '../data';
 
 const rise = i => ({
@@ -12,6 +13,7 @@ const rise = i => ({
 });
 
 export default function Home({ goTo }) {
+  const reduce = useReducedMotion();
   const exploreRef = useRef(null);
 
   const explore = [
@@ -30,9 +32,19 @@ export default function Home({ goTo }) {
         <div className="grid items-center gap-8 md:grid-cols-[1fr_auto] md:gap-14">
           <div className="order-2 md:order-1">
 
-            <motion.h1 {...rise(1)} className="font-display text-5xl leading-[1.02] sm:text-6xl xl:text-7xl">
-              Hi, I'm <span className="text-gradient">{profile.name}</span>
-            </motion.h1>
+            <h1 className="font-display text-5xl leading-[1.08] sm:text-6xl xl:text-7xl" aria-label={`Hi, I'm ${profile.name}`}>
+              <span aria-hidden="true">
+                <Letters text="Hi, I'm " delay={0.1} />
+                <motion.span
+                  className="name-shimmer inline-block pb-[0.08em]"
+                  initial={reduce ? false : { clipPath: 'inset(-10% 100% -20% 0)', y: 14, filter: 'blur(6px)' }}
+                  animate={{ clipPath: 'inset(-10% -2% -20% 0)', y: 0, filter: 'blur(0px)' }}
+                  transition={{ delay: 0.45, duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {profile.name}
+                </motion.span>
+              </span>
+            </h1>
 
             <motion.p {...rise(2)} className="mt-5 whitespace-nowrap text-xl leading-snug sm:text-2xl">
               {/* Full tagline on wide screens; just "Exploring" on smaller ones so it stays on one line */}
@@ -162,6 +174,15 @@ export default function Home({ goTo }) {
         </div>
       </section>
 
+      {/* Tools */}
+      <section aria-labelledby="tools-title" className="pb-12 pt-2">
+        <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">What I work with</p>
+        <h2 id="tools-title" className="mb-6 mt-2 font-display text-4xl sm:text-5xl">
+          Tools
+        </h2>
+        <ToolMarquee />
+      </section>
+
       {/* Explore */}
       <section aria-labelledby="explore-title" className="pb-12 pt-6">
         <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">Where to next</p>
@@ -208,4 +229,20 @@ export default function Home({ goTo }) {
       </section>
     </>
   );
+}
+
+// "Hi, I'm" types in letter by letter
+function Letters({ text, delay = 0 }) {
+  const reduce = useReducedMotion();
+  return text.split('').map((ch, i) => (
+    <motion.span
+      key={i}
+      className="inline-block whitespace-pre"
+      initial={reduce ? false : { opacity: 0, y: '0.4em' }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: delay + i * 0.035, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {ch}
+    </motion.span>
+  ));
 }

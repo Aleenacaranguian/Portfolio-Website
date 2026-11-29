@@ -1,12 +1,40 @@
-import { motion } from 'framer-motion';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { Briefcase, MapPin } from 'lucide-react';
 import { experience } from '../data';
 
 export default function Experience() {
+  const listRef = useRef(null);
+  const scrollerRef = useRef(null);
+  const reduce = useReducedMotion();
+
+  // The tab panel (not the window) is what scrolls, so track that element
+  useLayoutEffect(() => {
+    scrollerRef.current = listRef.current?.closest('[role="tabpanel"]') ?? null;
+  }, []);
+
+  const { scrollYProgress } = useScroll({ target: listRef, container: scrollerRef, offset: ['start 70%', 'end end'] });
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.4 });
+
+  // Light each dot once the purple line has reached it (the first one is lit straight away)
+  const n = experience.length;
+  const [lit, setLit] = useState(1);
+  useMotionValueEvent(scrollYProgress, 'change', v => {
+    const next = Math.max(1, Math.min(n, 1 + Math.floor(v * (n - 1) + 0.15)));
+    setLit(l => Math.max(l, next));
+  });
+
   return (
     <div className="py-6">
       <Heading eyebrow="Where I've worked" title="Experience" />
-      <ol className="relative mt-10 ml-2 border-l border-line sm:ml-44">
+      <ol ref={listRef} className="relative mt-10 ml-2 sm:ml-44">
+        {/* Track and the purple fill that grows as you scroll */}
+        <span className="absolute bottom-0 left-0 top-0 w-px bg-line" aria-hidden="true" />
+        <motion.span
+          className="absolute bottom-0 left-0 top-0 w-[2px] -translate-x-[0.5px] origin-top rounded-full"
+          style={{ scaleY: reduce ? 1 : fill, background: 'linear-gradient(180deg, var(--accent), var(--pink))' }}
+          aria-hidden="true"
+        />
         {experience.map((job, i) => (
           <motion.li
             key={job.role + job.org}
@@ -15,7 +43,17 @@ export default function Experience() {
             transition={{ delay: 0.1 + i * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="relative mb-10 pl-8 last:mb-0"
           >
-            <span className="absolute -left-[7px] top-2 size-3.5 rounded-full border-2 border-bg bg-accent ring-4 ring-accent-soft" />
+            <motion.span
+              className="absolute -left-[7px] top-2 size-3.5 rounded-full border-2 border-bg"
+              initial={false}
+              animate={
+                reduce || i < lit
+                  ? { scale: 1, backgroundColor: 'var(--accent)', boxShadow: '0 0 0 5px var(--accent-soft)' }
+                  : { scale: 0.7, backgroundColor: 'var(--line)', boxShadow: '0 0 0 0px var(--accent-soft)' }
+              }
+              transition={{ type: 'spring', stiffness: 380, damping: 18 }}
+              aria-hidden="true"
+            />
             <time className="mb-2 block text-sm text-muted sm:absolute sm:-left-44 sm:top-1 sm:mb-0 sm:w-36 sm:whitespace-nowrap sm:text-right">
               {job.date}
             </time>

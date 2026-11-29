@@ -82,6 +82,7 @@ export const projectFilters = ['All', 'Product/Dev', 'Data Analytics', 'Marketin
 export const projects = [
   {
     id: 'little-forest',
+    cover: '/projects/little-forest.webp',
     title: 'Digital Marketing Campaign: Little Forest Flowers',
     context: 'NUS IS3150 · Team of 4',
     date: 'Jan 2026 – Apr 2026',
@@ -100,6 +101,7 @@ export const projects = [
   },
   {
     id: 'homeroots',
+    cover: '/projects/homeroots.webp',
     title: 'Homeroots: Home-Based Business Marketplace',
     context: 'NUS BT3103 · Team of 4',
     date: 'Jan 2026 – Jun 2026',
@@ -123,6 +125,7 @@ export const projects = [
   },
   {
     id: 'align',
+    cover: '/projects/align.webp',
     title: 'Align: Elderly Care Coordination App',
     context: 'Hack4Good 2026 hackathon',
     date: 'Jan 2026',
@@ -141,6 +144,7 @@ export const projects = [
   },
   {
     id: 'pawpals',
+    cover: '/projects/pawpals.webp',
     title: 'PawPals: Pet-Sitting Marketplace App',
     context: 'NUS Orbital · Project Gemini',
     date: 'May 2025 – Aug 2025',
@@ -163,6 +167,7 @@ export const projects = [
   },
   {
     id: 'olist',
+    cover: '/projects/olist.webp',
     title: 'Olist E-Commerce Data Analytics',
     context: 'Team of 6',
     date: 'Feb 2025 – May 2025',
@@ -181,6 +186,7 @@ export const projects = [
   },
   {
     id: 'portfolio',
+    cover: '/projects/portfolio.webp',
     title: 'Personal Portfolio Website',
     context: 'Design and front-end build',
     date: 'Nov 2026',

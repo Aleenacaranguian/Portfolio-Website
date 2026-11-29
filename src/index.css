@@ -115,3 +115,55 @@ body {
   background-clip: text;
   color: transparent;
 }
+
+/* ---------- Hero name shimmer ---------- */
+.name-shimmer {
+  background: linear-gradient(100deg, var(--accent) 0%, var(--pink) 40%, #fff 50%, var(--pink) 60%, var(--accent) 100%);
+  background-size: 250% 100%;
+  background-position: 0% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: name-shimmer 1.6s 1.05s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes name-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+/* ---------- Logo marquee ---------- */
+.marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Circular theme switch (View Transitions) ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name-shimmer {
+    animation: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}

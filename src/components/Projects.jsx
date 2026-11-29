@@ -52,8 +52,20 @@ export default function Projects() {
             >
               <button
                 onClick={() => setOpen(p)}
-                className="glass group flex h-full w-full flex-col rounded-3xl p-6 text-left transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_18px_50px_-20px_var(--accent)]"
+                className="glass group flex h-full w-full flex-col overflow-hidden rounded-3xl text-left transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_18px_50px_-20px_var(--accent)]"
               >
+                {p.cover && (
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-line bg-accent-soft">
+                    <img
+                      src={p.cover}
+                      alt=""
+                      loading="lazy"
+                      className="size-full object-cover transition duration-700 ease-out group-hover:scale-[1.06]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col p-6">
                 <div className="flex w-full items-start justify-between gap-3">
                   <span className="rounded-full bg-accent-soft px-2.5 py-1 text-[11px] text-accent">{p.category}</span>
                   <span className="grid size-8 shrink-0 place-items-center rounded-full border border-line text-muted transition group-hover:border-accent group-hover:bg-accent group-hover:text-white">
@@ -71,6 +83,7 @@ export default function Projects() {
                   ))}
                   {p.stack.length > 4 && <li className="px-1 py-0.5 text-xs text-muted">+{p.stack.length - 4}</li>}
                 </ul>
+                </div>
               </button>
             </motion.li>
           ))}
@@ -93,6 +106,9 @@ export default function Projects() {
 function ProjectCard({ p }) {
   return (
     <article>
+      {p.cover && (
+        <img src={p.cover} alt={`${p.title} cover`} className="mb-6 aspect-[16/9] w-full rounded-2xl border border-line object-cover" />
+      )}
       <span className="rounded-full bg-accent-soft px-2.5 py-1 text-xs text-accent">{p.category}</span>
       <h2 id={`title-${p.id}`} className="mt-4 pr-10 font-display text-3xl leading-tight">
         {p.title}
