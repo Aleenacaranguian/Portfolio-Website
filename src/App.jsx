@@ -170,8 +170,8 @@ function Nav({ tab, goTo, dark, toggleTheme }) {
         onClick={() => goTo(t.id)}
         className={
           mobile
-            ? `relative shrink-0 rounded-full px-4 py-1.5 text-sm transition ${active ? 'text-bg' : 'text-muted'}`
-            : `relative px-1 py-2 text-sm transition ${active ? 'text-fg' : 'text-muted hover:text-fg'}`
+            ? `relative shrink-0 rounded-full px-4 py-1.5 text-sm transition focus-visible:outline-none ${active ? 'text-bg' : 'text-muted'}`
+            : `relative px-1 py-2 text-sm transition focus-visible:outline-none ${active ? 'text-fg' : 'text-muted hover:text-fg'}`
         }
       >
         {mobile && active && (
